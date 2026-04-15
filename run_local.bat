@@ -1,0 +1,3 @@
+@echo off
+echo Starting local PHP server at http://localhost:8000...
+C:\xampp\php\php.exe -S localhost:8000

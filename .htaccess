@@ -1,0 +1,12 @@
+# .htaccess in the root directory
+Options -Indexes
+
+RewriteEngine On
+
+# Exclude the admin folder from rewriting
+RewriteCond %{REQUEST_URI} !^/sports-safe-space/admin/
+
+# Redirect all requests to index.php if the requested file/directory does not exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?path=$1 [L,QSA]
